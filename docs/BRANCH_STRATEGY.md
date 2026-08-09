@@ -171,7 +171,7 @@ git branch -d hotfix/v1.2.1
 | 2 | **依存バージョンのピン留めがない** — vcpkg マニフェスト（`vcpkg.json`）がなく、`C:\vcpkg\installed\x64-windows` を絶対パスで参照するクラシックモード | ビルド機の vcpkg の状態にビルド結果が依存する。過去タグの再ビルドで同じ依存が揃う保証がない |
 | 3 | **バージョン番号の定義が `dvs-setup.iss` の1箇所のみ**（`#define MyAppVersion`）で、exe 自体にバージョン情報がない（`dvs.rc` はアイコン定義のみで VERSIONINFO なし） | インストール済みの `dvs.exe` からバージョンもコミットも特定できない。`.iss` の書き換えを忘れると、前バージョンと同名の別物が出来上がる |
 | 4 | **`installer_output/` が `.gitignore` に未記載** | ビルドしたインストーラー exe を誤ってコミットしうる |
-| 5 | **`dvs/CMakeLists.txt` が実態と乖離** — 存在しない `camera.cpp` / `camera.h` を参照しており、実ビルド（`src.sln`）とは無関係 | どちらが正のビルド定義か分からず、再ビルド時の混乱要因になる |
+| 5 | **`dvs/CMakeLists.txt` が実態と乖離** — `camera.cpp` / `camera.h` を `dvs/` 直下として参照しているが実際は `dvs/features/` 配下にあり、`features/` や `graphics/` も含まれていない。実ビルド（`src.sln`）とは無関係 | どちらが正のビルド定義か分からず、再ビルド時の混乱要因になる |
 
 ### 整備する4点
 
